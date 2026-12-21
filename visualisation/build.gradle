@@ -1,0 +1,40 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'mathvisualisation'
+version = '1.0.0'
+
+base {
+    archivesName = 'mathvisualisation'
+}
+
+dependencies {
+    api "com.badlogicgames.gdx:gdx:${gdxVersion}"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.incremental = false
+}
+
+publishing {
+    publications {
+        library(MavenPublication) {
+            artifactId = 'mathvisualisation'
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            name = 'projectLocal'
+            url = rootProject.layout.buildDirectory.dir('maven-repository')
+        }
+    }
+}
